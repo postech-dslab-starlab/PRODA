@@ -1,5 +1,21 @@
 import unittest
-from VQL.example_queries import ProjectionQuery, MinMaxQuery, CountAvgSumQuery, SelectionQuery, AndOrQuery, SelectionQueryWithAnd, SelectionQueryWithOr, OrderByQuery, GroupByQuery, HavingQuery, NestedQuery, CorrelatedNestedQuery, CorrelatedNestedQuery2, MultipleSublinksQuery
+from VQL.example_queries import (
+    ProjectionQuery,
+    MinMaxQuery,
+    CountAvgSumQuery,
+    SelectionQuery,
+    AndOrQuery,
+    SelectionQueryWithAnd,
+    SelectionQueryWithOr,
+    OrderByQuery,
+    GroupByQuery,
+    HavingQuery,
+    NestedQuery,
+    CorrelatedNestedQuery,
+    CorrelatedNestedQuery2,
+    MultipleSublinksQuery,
+)
+
 
 class Test_EVQL_to_SQL(unittest.TestCase):
     def _test_translation(self, query):
@@ -39,7 +55,7 @@ class Test_EVQL_to_SQL(unittest.TestCase):
 
     def test_count_avg_sum(self):
         self._test_translation(CountAvgSumQuery())
-        
+
     def test_and_or(self):
         self._test_translation(AndOrQuery())
 
@@ -48,6 +64,7 @@ class Test_EVQL_to_SQL(unittest.TestCase):
 
     def test_multiple_sublinks(self):
         self._test_translation(MultipleSublinksQuery())
+
 
 if __name__ == "__main__":
     unittest.main()
