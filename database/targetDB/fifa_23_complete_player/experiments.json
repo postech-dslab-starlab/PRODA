@@ -1,7 +1,7 @@
 {
     "global_idx": 0,
-    "db": "FIFA_23_Complete_Player",
-    "schema_name": "FIFA_23_Complete_Player",
+    "db": "fifa_23_complete_player",
+    "schema_name": "fifa_23_complete_player",
     "num_queries": 10,
     "output": "result.out",
     "sep": "#",
