@@ -107,9 +107,18 @@ def get_view_query(
     select_clause = f"""SELECT {select_col_view} """
 
     additional_conditions = ""
+    if obj["type"]["group"]:
+        group_col_view = [
+            group_col.replace(".", "__").replace(prefix, f"{inner_join_view_name}.") for group_col in group_columns
+        ]
+        group_not_null_condition = " AND ".join([f"""{group_col} IS NOT NULL""" for group_col in group_col_view])
 
     if where_condition is not None:
         additional_conditions = f""" WHERE {where_condition} """
+        if obj["type"]["group"]:
+            additional_conditions += f""" AND {group_not_null_condition} """
+    elif obj["type"]["group"]:
+        additional_conditions = f""" WHERE {group_not_null_condition} """
 
     if obj["type"]["group"]:
         # IF there is group by, it will return # of groups row
@@ -237,7 +246,7 @@ def get_view_ctids(
             view_inner_sql_select = f"""{correlation_col_ref} AS Cc, {group_col_view_string}, array_agg(CTID) AS C2 {additional_inner_sql_select} {having_projection_str} """
         else:
             # [TODO] Check if distinct needed
-            
+
             if additional_condition is not None and obj["use_agg_sel"]:
                 view_inner_sql_select = f""" {distinct_cond} {correlation_col_ref} AS Cc, unnest(array_agg(CTID)) AS C1 {additional_inner_sql_select} {having_projection_str}"""
             else:
@@ -276,18 +285,22 @@ def get_view_ctids(
             view_sql = f"""SELECT {group_col_view_string}, array_agg(CTID) FROM {inner_join_view_name} """
             # IF there is group by, it will return # of groups row
         else:
-            proj_view = [agg_col[1].replace(".", "__") for agg_col in obj["agg_cols"] if agg_col[0] == "NONE" and agg_col[1] != "*"]
+            proj_view = [
+                agg_col[1].replace(".", "__")
+                for agg_col in obj["agg_cols"]
+                if agg_col[0] == "NONE" and agg_col[1] != "*"
+            ]
             if len(proj_view) == 0:
                 proj_view = []
                 for table in obj["tables"]:
                     primary_keys = data_manager.get_primary_keys(table)
-                    proj_view += [ f"{table}__{primary_key}" for primary_key in primary_keys ]
-            
+                    proj_view += [f"{table}__{primary_key}" for primary_key in primary_keys]
+
             if len(proj_view) > 0:
                 distinct_cond = f"""DISTINCT ON ({", ".join(proj_view)})"""
             else:
                 assert False, f"We assume that there is at least on table having primary key"
-                
+
             view_sql = f"""SELECT {distinct_cond} CTID FROM {inner_join_view_name} """
             # IF there is no group by, it will return # of inner join view rows
 
@@ -943,6 +956,10 @@ def update_query_node_with_table_excerpt(
             use_agg_sel=obj["use_agg_sel"],
             additional_group_col=additional_group_col,
         )
+        if len(grouping_sql_where_clause) > 0:
+            grouping_sql_where_clause = f""" ( {grouping_sql_where_clause} ) """
+            grouping_sql_additional_conditions = " AND " + grouping_sql_additional_conditions[6:]
+
         if correlation_column is None:
             grouping_sql = f"""SELECT DISTINCT {grouping_sql_select_clause} FROM {view_name} WHERE {grouping_sql_where_clause} {grouping_sql_additional_conditions}"""
             data_manager.execute(grouping_sql)
@@ -1060,6 +1077,10 @@ def update_query_node_with_table_excerpt(
             use_agg_sel=obj["use_agg_sel"],
             additional_group_col=additional_group_col,
         )
+        if len(having_sql_where_clause) > 0:
+            having_sql_where_clause = f""" ( {having_sql_where_clause} ) """
+            having_sql_additional_conditions = " AND " + having_sql_additional_conditions[6:]
+
         if correlation_column is None:
             having_sql = f"""SELECT DISTINCT {having_sql_select_clause} FROM {view_name} WHERE {having_sql_where_clause} {having_sql_additional_conditions}"""
             data_manager.execute(having_sql)
@@ -1189,9 +1210,7 @@ def update_query_node_with_table_excerpt(
         if data_manager.is_existing_view(negative_examples_view_name) and obj["type"]["where"]:
             has_negative_view = True
             conditions_for_negative_view = ""
-            negative_input_sql = (
-                f"""SELECT DISTINCT {select_col_string} FROM {negative_examples_view_name} {conditions_for_negative_view} LIMIT 5"""
-            )
+            negative_input_sql = f"""SELECT DISTINCT {select_col_string} FROM {negative_examples_view_name} {conditions_for_negative_view} LIMIT 5"""
             data_manager.execute(negative_input_sql)
             negative_rows = [list(datum) for datum in data_manager.fetchall()]
             negative_rows_idxs = range(len(rows), len(rows) + len(negative_rows))
@@ -1300,7 +1319,7 @@ def update_query_node_with_table_excerpt(
             additional_group_col = correlation_column
         else:
             additional_group_col = None
-        
+
         if correlation_column is None:
             _, output_sql_additional_conditions = get_view_query(
                 data_manager,
@@ -1310,6 +1329,9 @@ def update_query_node_with_table_excerpt(
                 use_agg_sel=obj["use_agg_sel"],
                 additional_group_col=additional_group_col,
             )
+            if len(ctid_condition_string) > 0 and obj["type"]["group"]:
+                ctid_condition_string = f""" ( {ctid_condition_string} ) """
+                output_sql_additional_conditions = " AND " + output_sql_additional_conditions[6:]
             output_sql = f"""SELECT DISTINCT {output_sql_select_clause} FROM {view_name} WHERE {ctid_condition_string} {output_sql_additional_conditions}"""
             data_manager.execute(output_sql)
             result_tables = data_manager.fetchall()
