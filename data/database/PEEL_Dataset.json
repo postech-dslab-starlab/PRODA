@@ -1,0 +1,1062 @@
+[
+  {
+    "qid": 0,
+    "nl": "Provide the complete information on terror incidents where the incident is success?",
+    "sql": "SELECT DISTINCT * FROM terror_info AS N1_28_terror_info WHERE N1_28_terror_info.is_success = True"
+  },
+  {
+    "qid": 1,
+    "nl": "How many instances of terror_info have a property_description stating 'The blast left a crater 10 feet wide and shattered windows as far as 100 yards away, spilling glass, brick, and concrete onto the sidewalk,' or a provstate that does not begin with 'Madinah'?",
+    "sql": "SELECT DISTINCT COUNT(*) FROM terror_info AS N1_47_terror_info WHERE (N1_47_terror_info.property_description = 'The blast left a crater 10 feet wide and shattered windows as far as 100 yards away, spilling glass, brick and concrete onto the sidewalk.' OR N1_47_terror_info.provstate NOT LIKE 'Madinah%')"
+  },
+  {
+    "qid": 2,
+    "nl": "What is the value of the \"is_suicide\" attribute in the \"terror_info\" dataset, and what is the value of the \"country_id\" attribute in the country where the large number of total wounded individuals in the \"terror_info\" dataset is less than or not equal to 0?",
+    "sql": "SELECT DISTINCT N1_45_terror_info.is_suicide, N1_45_country.country_id FROM terror_info AS N1_45_terror_info JOIN country AS N1_45_country ON N1_45_terror_info.country_id=N1_45_country.country_id WHERE N1_45_terror_info.whole_wounded_num <= 0"
+  },
+  {
+    "qid": 3,
+    "nl": "How do you tabulate the n1_17 targtype name and the corresponding targtype id?",
+    "sql": "SELECT DISTINCT N1_17_targtype.targtype_name, N1_17_targtype.targtype_id FROM targtype AS N1_17_targtype"
+  },
+  {
+    "qid": 4,
+    "nl": "What is the weaptype is ambiguous_name of weaptype that does not contain the word \"explosives\"?",
+    "sql": "SELECT DISTINCT N1_46_weaptype.weaptype_name FROM weaptype AS N1_46_weaptype WHERE N1_46_weaptype.weaptype_name NOT LIKE '%losives'"
+  },
+  {
+    "qid": 5,
+    "nl": "Give the region id and region name when the region name is 'Southeast Asia.'",
+    "sql": "SELECT DISTINCT N1_9_region.region_id, N1_9_region.region_name FROM region AS N1_9_region WHERE N1_9_region.region_name = 'Southeast Asia'"
+  },
+  {
+    "qid": 6,
+    "nl": "List the top 5 names of weapon types that are equal to \"Explosives\" in ascending order.",
+    "sql": "SELECT DISTINCT N1_19_weaptype.weaptype_name FROM weaptype AS N1_19_weaptype WHERE N1_19_weaptype.weaptype_name = 'Explosives' ORDER BY N1_19_weaptype.weaptype_name LIMIT 5"
+  },
+  {
+    "qid": 7,
+    "nl": "What is the count of region_id and region_name of region?",
+    "sql": "SELECT DISTINCT COUNT(N1_18_region.region_id), COUNT(N1_18_region.region_name) FROM region AS N1_18_region"
+  },
+  {
+    "qid": 8,
+    "nl": "Find the weaptype id in which the property damage level in terrorist attacks is 'Minor (likely < $1 million)' and the claimmode is 'Letter', and return the count of the weaptype id.",
+    "sql": "SELECT DISTINCT COUNT(N1_24_terror.weaptype_id) FROM terror AS N1_24_terror WHERE (N1_24_terror.claimmode = 'Letter' AND N1_24_terror.property_damage_level = 'Minor (likely < $1 million)')"
+  },
+  {
+    "qid": 9,
+    "nl": "How many occurrences are there for each targsubtype of id in the terroriest info dataset?",
+    "sql": "SELECT DISTINCT COUNT(N1_39_terror_info.targsubtype_id) FROM terror_info AS N1_39_terror_info"
+  },
+  {
+    "qid": 10,
+    "nl": "Show the kidnap_days pertaining to provstate Antioquia from terror_info.",
+    "sql": "SELECT DISTINCT N1_48_terror_info.kidnap_days FROM terror_info AS N1_48_terror_info WHERE N1_48_terror_info.provstate = 'Antioquia'"
+  },
+  {
+    "qid": 11,
+    "nl": "List the weapsubtype_id and weapsubtype_name for each weapsubtype listed in ascending order of weapsubtype_name.",
+    "sql": "SELECT DISTINCT N1_34_weapsubtype.weapsubtype_id, N1_34_weapsubtype.weapsubtype_name FROM weapsubtype AS N1_34_weapsubtype ORDER BY N1_34_weapsubtype.weapsubtype_name"
+  },
+  {
+    "qid": 12,
+    "nl": "Provide the indicator_code and indicator_name for all the indicator names that contain the letters \"expendi\" in them.",
+    "sql": "SELECT DISTINCT N1_41_indicator.indicator_name, N1_41_indicator.indicator_code FROM indicator AS N1_41_indicator WHERE N1_41_indicator.indicator_name LIKE '%expendi%'"
+  },
+  {
+    "qid": 13,
+    "nl": "Get the count for indicator_code and indicator_name respectively from indicator where the indicator_name is not \"Health expenditure, public (% of total health expenditure)\", or \"Population ages 65 and above, female\".",
+    "sql": "SELECT DISTINCT COUNT(N1_33_indicator.indicator_code), COUNT(N1_33_indicator.indicator_name) FROM indicator AS N1_33_indicator WHERE N1_33_indicator.indicator_name NOT IN ('Health expenditure, public (% of total health expenditure)','Population ages 65 and above, female')"
+  },
+  {
+    "qid": 14,
+    "nl": "List the number of country ids and country names featured in both tables.",
+    "sql": "SELECT DISTINCT COUNT(N1_25_country.country_id), COUNT(N1_25_country.country_name) FROM country AS N1_25_country"
+  },
+  {
+    "qid": 15,
+    "nl": "what is the most current year during the number 1 demography outcome become feasible?",
+    "sql": "SELECT DISTINCT N1_20_statistics.year FROM statistics AS N1_20_statistics ORDER BY N1_20_statistics.year LIMIT 1"
+  },
+  {
+    "qid": 16,
+    "nl": "show all adult videos",
+    "sql": "select primaryTitle from title_basics where isAdult = true"
+  },
+  {
+    "qid": 17,
+    "nl": "how many movies are from france?",
+    "sql": "SELECT count(*) FROM title_akas WHERE region = 'FR'"
+  },
+  {
+    "qid": 18,
+    "nl": "What is the runtime of the longest film?",
+    "sql": "SELECT max(title_basics.runtimeminutes) FROM title_basics"
+  },
+  {
+    "qid": 19,
+    "nl": "show all averagerating",
+    "sql": "SELECT title_ratings.averagerating FROM title_ratings"
+  },
+  {
+    "qid": 20,
+    "nl": "show all title",
+    "sql": "SELECT title_akas.title FROM title_akas"
+  },
+  {
+    "qid": 21,
+    "nl": "show me all movies whose runtimes are longer than 10 minutes",
+    "sql": "SELECT * FROM title_basics WHERE title_basics.runtimeminutes > 10.0"
+  },
+  {
+    "qid": 22,
+    "nl": "which names of movies are rated over 6.0 in average?",
+    "sql": "SELECT title_akas.title FROM title_ratings JOIN title_akas ON title_ratings.tconst=title_akas.titleId WHERE title_ratings.averagerating > 6.0"
+  },
+  {
+    "qid": 23,
+    "nl": "Can you tell me all tv show released in 1930?",
+    "sql": "SELECT title_akas.title FROM title_akas JOIN title_basics ON title_akas.titleid = title_basics.tconst WHERE title_basics.startyear = 1930"
+  },
+  {
+    "qid": 24,
+    "nl": "show me all titles of tv show and its directors and writers",
+    "sql": "SELECT title_akas.title, title_crew.directors, title_crew.writers FROM title_akas JOIN title_crew ON title_akas.titleid = title_crew.tconst"
+  },
+  {
+    "qid": 25,
+    "nl": "how many actors born in 1930?",
+    "sql": "SELECT Count(*) FROM name_basics WHERE name_basics.birthyear = 1930"
+  },
+  {
+    "qid": 26,
+    "nl": "what is the earliest year that a tv show was released",
+    "sql": "SELECT title_basics.startyear FROM title_basics ORDER BY title_basics.startyear Asc LIMIT 1"
+  },
+  {
+    "qid": 27,
+    "nl": "how many movies are there for each languages?",
+    "sql": "SELECT title_akas.language, Count(*) FROM title_akas GROUP BY title_akas.language"
+  },
+  {
+    "qid": 28,
+    "nl": "how many movies released in each year",
+    "sql": "SELECT Count(*), title_basics.startyear FROM title_basics GROUP BY title_basics.startyear"
+  },
+  {
+    "qid": 29,
+    "nl": "which title type has the most videos?",
+    "sql": "SELECT title_akas.types FROM title_akas GROUP BY title_akas.types ORDER BY Count(*) Desc LIMIT 1"
+  },
+  {
+    "qid": 30,
+    "nl": "tell me all movies released in the 1900's",
+    "sql": "select primarytitle from title_basics where startyear > 1900"
+  },
+  {
+    "qid": 31,
+    "nl": "Please tell me which language has the most number of videos",
+    "sql": "SELECT title_akas.language FROM title_akas GROUP BY title_akas.language ORDER BY Count(*) Desc LIMIT 1"
+  },
+  {
+    "qid": 32,
+    "nl": "Tell me all the Betty Boop series",
+    "sql": "SELECT primarytitle FROM title_basics where primarytitle like 'Betty Boop %'"
+  },
+  {
+    "qid": 33,
+    "nl": "Show me a list of films with the directors who made the lowest-rated films",
+    "sql": "SELECT title FROM title_akas JOIN title_crew ON title_akas.titleid = title_crew.tconst WHERE directors @>( SELECT directors FROM title_ratings JOIN title_crew ON title_ratings.tconst = title_crew.tconst Order by title_ratings.averageRating asc LIMIT 1)"
+  },
+  {
+    "qid": 34,
+    "nl": "Show me all movies rated higher than the highest rated movies in English",
+    "sql": "SELECT title_akas.title FROM title_ratings JOIN title_akas ON title_ratings.tconst = title_akas.titleid WHERE title_ratings.averagerating > (SELECT Max(title_ratings.averagerating) FROM title_ratings JOIN title_akas ON title_ratings.tconst = title_akas.titleid where title_akas.language = 'english')"
+  },
+  {
+    "qid": 35,
+    "nl": "Find identifier and corresponding numbers of episodes of tv shows which have the highest average rating",
+    "sql": "SELECT title_episode.tconst, count(episodeNumber) FROM title_episode WHERE title_episode.tconst IN ( SELECT  DISTINCT title_episode.tconst FROM  title_episode  JOIN title_ratings ON title_episode.tconst = title_ratings.tconst WHERE  title_ratings.averageRating = ( SELECT  max(averageRating) FROM  title_ratings ) ) GROUP BY title_episode.tconst"
+  },
+  {
+    "qid": 36,
+    "nl": "What is the maximum number of episodes in each season?",
+    "sql": "SELECT seasonnumber, Max(episodenumber) FROM title_episode GROUP BY seasonnumber"
+  },
+  {
+    "qid": 37,
+    "nl": "The number of movies starting after 1980",
+    "sql": "SELECT count(*) FROM title_basics WHERE startyear > 1980"
+  },
+  {
+    "qid": 38,
+    "nl": "What is the runtime of the oldest movie?",
+    "sql": "SELECT title_basics.runtimeminutes FROM title_basics ORDER BY title_basics.startyear Asc LIMIT 1"
+  },
+  {
+    "qid": 39,
+    "nl": "how many films are there?",
+    "sql": "SELECT count(*) FROM title_akas"
+  },
+  {
+    "qid": 40,
+    "nl": "Give me the number of films per region",
+    "sql": "SELECT Count(*), title_akas.region FROM title_akas GROUP BY title_akas.region"
+  },
+  {
+    "qid": 41,
+    "nl": "Enumerate the names and runtimes of videos with runtimes longer than the average runtime.",
+    "sql": "SELECT title_akas.title, title_basics.runtimeminutes FROM title_akas JOIN title_basics ON title_akas.titleid = title_basics.tconst WHERE title_basics.runtimeminutes > (SELECT Avg(title_basics.runtimeminutes) FROM title_basics)"
+  },
+  {
+    "qid": 42,
+    "nl": "Tell me all the Betty Boop series",
+    "sql": "SELECT primarytitle FROM title_basics where primarytitle like 'Betty Boop%'"
+  },
+  {
+    "qid": 43,
+    "nl": "list all the movies with longer runtime minutes than the average runtime of movies whose language is en",
+    "sql": "SELECT title_akas.title FROM title_akas JOIN title_basics ON title_akas.titleid = title_basics.tconst WHERE title_basics.runtimeminutes > (SELECT avg(title_basics.runtimeminutes) FROM title_akas JOIN title_basics ON title_akas.titleid = title_basics.tconst WHERE title_akas.language = 'en');"
+  },
+  {
+    "qid": 44,
+    "nl": "Show me a list of movies the directors who made action movies have participated in.",
+    "sql": "SELECT title FROM title_akas JOIN title_crew ON title_akas.titleid = title_crew.tconst WHERE directors @>( SELECT directors FROM title_basics JOIN title_crew ON title_basics.tconst = title_crew.tconst where title_basics.genres = 'action')"
+  },
+  {
+    "qid": 45,
+    "nl": "Show me all movies that are rated higher than the highest rated French movies",
+    "sql": "SELECT title_akas.title FROM title_ratings JOIN title_akas ON title_ratings.tconst = title_akas.titleid WHERE title_ratings.averagerating > (SELECT Max(title_ratings.averagerating) FROM title_ratings JOIN title_akas ON title_ratings.tconst = title_akas.titleid where title_akas.language = 'French')"
+  },
+  {
+    "qid": 46,
+    "nl": "how many original titles exist?",
+    "sql": "SELECT Count(*) FROM title_akas where isOriginalTitle = true"
+  },
+  {
+    "qid": 47,
+    "nl": "How many movies are there with English titles?",
+    "sql": "SELECT Count(*) FROM title_akas WHERE language = 'en'"
+  },
+  {
+    "qid": 48,
+    "nl": "How short is the shortest video?",
+    "sql": "SELECT title_basics.runtimeminutes FROM title_basics ORDER BY title_basics.runtimeminutes Asc LIMIT 1"
+  },
+  {
+    "qid": 49,
+    "nl": "Which director made the most movies?",
+    "sql": "SELECT title_crew.directors FROM title_crew GROUP BY title_crew.directors ORDER BY Count(*) Desc LIMIT 1"
+  },
+  {
+    "qid": 50,
+    "nl": "What is the title of the movie that received the most votes?",
+    "sql": "SELECT title_akas.title FROM title_ratings JOIN title_akas ON title_ratings.tconst = title_akas.titleid ORDER BY title_ratings.numvotes Desc LIMIT 1"
+  },
+  {
+    "qid": 51,
+    "nl": "Among the movies released between 1990 and 1995, which movie received the most votes?",
+    "sql": "SELECT title_basics.originalTitle FROM title_basics, title_ratings WHERE title_basics.tconst = title_ratings.tconst AND title_basics.startYear >= 1990.0 AND title_basics.startYear <= 1995 ORDER BY title_ratings.numVotes Desc LIMIT 1"
+  },
+  {
+    "qid": 52,
+    "nl": "What are the titles of movies that started with \"B\" among movies that were screened in the 1990s?",
+    "sql": "SELECT title_akas.title FROM title_akas JOIN title_basics ON title_akas.titleId = title_basics.tconst WHERE title_basics.startYear >= 1990 AND title_basics.startYear < 2000 AND title_akas.title LIKE 'B%'"
+  },
+  {
+    "qid": 53,
+    "nl": "What are the names of movies that started with A that were shown before 1980?",
+    "sql": "SELECT title_akas.title FROM title_akas JOIN title_basics ON title_akas.titleid = title_basics.tconst WHERE title_akas.title LIKE 'A%' AND title_basics.startyear < 1980.0"
+  },
+  {
+    "qid": 54,
+    "nl": "What is the life expectancy of people with names beginning with \"A\" who died before 2000?",
+    "sql": "SELECT AVG(name_basics.deathYear - name_basics.birthYear) FROM name_basics WHERE name_basics.deathYear < 2000.0 AND name_basics.primaryName LIKE 'A%'"
+  },
+  {
+    "qid": 55,
+    "nl": "What are the names of people with 2 or more known movies?",
+    "sql": "SELECT name_basics.primaryName FROM name_basics WHERE array_length(name_basics.knownForTitles, 1) >= 3"
+  },
+  {
+    "qid": 56,
+    "nl": "Which job category has the lowest number of job categories?",
+    "sql": "SELECT title_principals.category FROM title_principals GROUP BY title_principals.category ORDER BY Count(*) Asc LIMIT 1"
+  },
+  {
+    "qid": 57,
+    "nl": "Which job category contains 10 or more people?",
+    "sql": "SELECT title_principals.category FROM title_principals GROUP BY title_principals.category HAVING Count(*) >= 10.0"
+  },
+  {
+    "qid": 58,
+    "nl": "show me all primarynames whose last name is \"Bergman\"",
+    "sql": "SELECT name_basics.primaryname FROM name_basics WHERE name_basics.primaryname LIKE '% Bergman'"
+  },
+  {
+    "qid": 59,
+    "nl": "show me all languages",
+    "sql": "SELECT DISTINCT title_akas.language FROM title_akas"
+  },
+  {
+    "qid": 60,
+    "nl": "Give me the film with the best average rating",
+    "sql": "SELECT tconst FROM title_ratings ORDER BY title_ratings.averagerating Desc LIMIT 1"
+  },
+  {
+    "qid": 61,
+    "nl": "tell me all about title_principals",
+    "sql": "SELECT * FROM title_principals"
+  },
+  {
+    "qid": 62,
+    "nl": "How many Betty Boop's series are there ?",
+    "sql": "SELECT count(*) FROM title_basics where primarytitle like 'Betty Boop%'"
+  },
+  {
+    "qid": 63,
+    "nl": "Show movies directed by directors who participated in adult movies",
+    "sql": "SELECT title FROM title_akas JOIN title_crew ON title_akas.titleid = title_crew.tconst WHERE directors @>(SELECT directors FROM title_basics JOIN title_crew ON title_basics.tconst = title_crew.tconst WHERE title_basics.isAdult = true)"
+  },
+  {
+    "qid": 64,
+    "nl": "Show me a list of movies with directors who made romance movies",
+    "sql": "SELECT title FROM title_akas JOIN title_crew ON title_akas.titleid = title_crew.tconst WHERE directors @>( SELECT directors FROM title_basics JOIN title_crew ON title_basics.tconst = title_crew.tconst where title_basics.genres = '{romance}')"
+  },
+  {
+    "qid": 65,
+    "nl": "Show me the total number of episodes of a tv which has the most number of episodes",
+    "sql": "SELECT DISTINCT count(episodeNumber) FROM title_episode GROUP BY tconst HAVING count(episodeNumber) = ( SELECT max(episodeSize) FROM ( SELECT count(episodeNumber) AS episodeSize FROM title_episode GROUP BY tconst ) AS MAX_EPISODE )"
+  },
+  {
+    "qid": 66,
+    "nl": "How many seasons do TV programs have the most?",
+    "sql": "select max(seasonnumber) from title_episode"
+  },
+  {
+    "qid": 67,
+    "nl": "Show all movies",
+    "sql": "SELECT originaltitle FROM title_basics"
+  },
+  {
+    "qid": 68,
+    "nl": "How many different regions have the movies been made in?",
+    "sql": "SELECT Count(DISTINCT title_akas.region) FROM title_akas"
+  },
+  {
+    "qid": 69,
+    "nl": "show all genres",
+    "sql": "SELECT DISTINCT title_basics.genres FROM title_basics"
+  },
+  {
+    "qid": 70,
+    "nl": "show all region",
+    "sql": "SELECT DISTINCT title_akas.region FROM title_akas"
+  },
+  {
+    "qid": 71,
+    "nl": "show me oldest movie",
+    "sql": "SELECT originaltitle from title_basics ORDER BY startyear ASC LIMIT 1"
+  },
+  {
+    "qid": 72,
+    "nl": "show the highest rating for all each start year",
+    "sql": "SELECT max(title_ratings.averagerating), title_basics.startyear FROM title_ratings JOIN title_basics ON title_ratings.tconst = title_basics.tconst GROUP BY title_basics.startyear"
+  },
+  {
+    "qid": 73,
+    "nl": "show me all romance and short movies",
+    "sql": "SELECT title_akas.title FROM title_basics natural JOIN title_akas WHERE title_basics.genres='{Romance,Short}'"
+  },
+  {
+    "qid": 74,
+    "nl": "show me all movies whose runtimes are longer than 2 hours",
+    "sql": "SELECT * FROM title_basics WHERE title_basics.runtimeminutes>120"
+  },
+  {
+    "qid": 75,
+    "nl": "Who made more than 10 films?",
+    "sql": "SELECT title_crew.directors FROM title_crew GROUP BY title_crew.directors HAVING Count(*) > 10"
+  },
+  {
+    "qid": 76,
+    "nl": "How many movies are there for each type?",
+    "sql": "SELECT title_akas.types, Count(*) FROM title_akas GROUP BY title_akas.types"
+  },
+  {
+    "qid": 77,
+    "nl": "What are the names of living people with names starting with \"A\"?",
+    "sql": "SELECT name_basics.primaryName FROM name_basics WHERE name_basics.deathYear IS NULL AND name_basics.primaryName LIKE 'A%'"
+  },
+  {
+    "qid": 78,
+    "nl": "Which of the movies ending in \"B\" has the shortest runtime and is not an adult movie?",
+    "sql": "SELECT title_akas.title FROM title_akas JOIN title_basics ON title_akas.titleid = title_basics.tconst WHERE title_akas.title LIKE '%B' AND title_basics.isAdult = false ORDER BY title_basics.runtimeMinutes ASC LIMIT 1"
+  },
+  {
+    "qid": 79,
+    "nl": "How many people whose names start with 'A' died before 2000?",
+    "sql": "SELECT Count(*) FROM name_basics WHERE name_basics.primaryName LIKE 'A%' AND name_basics.deathyear < 2000.0"
+  },
+  {
+    "qid": 80,
+    "nl": "Which languages have 3 or more films shown?",
+    "sql": "SELECT title_akas.language FROM title_akas GROUP BY title_akas.language HAVING Count(*) >= 3.0"
+  },
+  {
+    "qid": 81,
+    "nl": "show me all title_ratings",
+    "sql": "select * from title_ratings"
+  },
+  {
+    "qid": 82,
+    "nl": "Give me the number of actors per movie",
+    "sql": "SELECT title_akas.titleid, title_akas.titleid,count(*) from title_principals join title_akas on title_principals.tconst = title_akas.titleid group by title_akas.titleid;"
+  },
+  {
+    "qid": 83,
+    "nl": "Give me the film with the best average rating among films with 100 or more votes",
+    "sql": "SELECT tconst FROM title_ratings WHERE title_ratings.numvotes >= 100 order by title_ratings.averagerating desc limit 1"
+  },
+  {
+    "qid": 84,
+    "nl": "Name the category with the highest number of people",
+    "sql": "SELECT title_principals.category FROM title_principals GROUP BY title_principals.category ORDER BY Count(*) Desc LIMIT 1"
+  },
+  {
+    "qid": 85,
+    "nl": "Show me a list of films with the directors who made the highest-rated films",
+    "sql": "SELECT title FROM title_akas JOIN title_crew ON title_akas.titleid = title_crew.tconst WHERE directors @>( SELECT directors FROM title_ratings JOIN title_crew ON title_ratings.tconst = title_crew.tconst Order by title_ratings.averageRating DESC LIMIT 1)"
+  },
+  {
+    "qid": 86,
+    "nl": "Show me all movies rated higher than the highest rated movies in the US region",
+    "sql": "SELECT title_akas.title FROM title_ratings JOIN title_akas ON title_ratings.tconst = title_akas.titleid WHERE title_ratings.averagerating > (SELECT Max(title_ratings.averagerating) FROM title_ratings JOIN title_akas ON title_ratings.tconst = title_akas.titleid where title_akas.region = 'US')"
+  },
+  {
+    "qid": 87,
+    "nl": "How many people were born before 2000?",
+    "sql": "SELECT Count(*) FROM name_basics WHERE name_basics.birthyear < 2000.0"
+  },
+  {
+    "qid": 88,
+    "nl": "what is titletype",
+    "sql": "SELECT title_basics.titletype FROM title_basics"
+  },
+  {
+    "qid": 89,
+    "nl": "which genres is the oldest",
+    "sql": "SELECT title_basics.genres FROM title_basics ORDER BY title_basics.startyear Asc LIMIT 1"
+  },
+  {
+    "qid": 90,
+    "nl": "Would you visualize me about the total number of languages in akas?",
+    "sql": "SELECT Count(DISTINCT title_akas.language) FROM title_akas"
+  },
+  {
+    "qid": 91,
+    "nl": "Render to someone who is typing to you about the existing titles but having contraint about titleid, i mean which have titleid of 100",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.titleid = '100'"
+  },
+  {
+    "qid": 92,
+    "nl": "show the total number of votes",
+    "sql": "SELECT Sum(title_ratings.numvotes) FROM title_ratings"
+  },
+  {
+    "qid": 93,
+    "nl": "what language used in africa",
+    "sql": "SELECT title_akas.language FROM title_akas WHERE title_akas.region = 'Afghanistan'"
+  },
+  {
+    "qid": 94,
+    "nl": "Which genre has the most movies",
+    "sql": "SELECT title_basics.genres FROM title_basics GROUP BY title_basics.genres ORDER BY Count(*) Desc LIMIT 1"
+  },
+  {
+    "qid": 95,
+    "nl": "Are there any movies with a Hunter in the title?",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.title LIKE '%Hunter';"
+  },
+  {
+    "qid": 96,
+    "nl": "show all movies from France",
+    "sql": "select title from title_akas where region = 'FR'"
+  },
+  {
+    "qid": 97,
+    "nl": "how many movies are there for each region?",
+    "sql": "SELECT title_akas.region, Count(*) FROM title_akas GROUP BY title_akas.region"
+  },
+  {
+    "qid": 98,
+    "nl": "What are the name and total number of movies that all actors acted",
+    "sql": "SELECT name_basics.primaryname, Count(*) FROM name_basics JOIN title_principals ON name_basics.nconst = title_principals.nconst GROUP BY (name_basics.nconst,primaryname)"
+  },
+  {
+    "qid": 99,
+    "nl": "tell me all english movies",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.language = 'en'"
+  },
+  {
+    "qid": 100,
+    "nl": "What is the type name and average run time of movies of a type to which 3 or more movies belong?",
+    "sql": "SELECT title_basics.titleType, Avg(title_basics.runtimeminutes) FROM title_basics GROUP BY title_basics.titleType HAVING Count(*) >= 3.0"
+  },
+  {
+    "qid": 101,
+    "nl": "Which season has 3 or more episodes?",
+    "sql": "SELECT title_episode.seasonnumber FROM title_episode GROUP BY title_episode.seasonnumber HAVING Count(*) >= 3.0"
+  },
+  {
+    "qid": 102,
+    "nl": "Which language has two or fewer movies shown?",
+    "sql": "SELECT title_akas.language FROM title_akas GROUP BY title_akas.language HAVING Count(*) <= 2.0"
+  },
+  {
+    "qid": 103,
+    "nl": "Show the number of movies from France",
+    "sql": "SELECT count(*) FROM title_akas WHERE title_akas.region = 'FR'"
+  },
+  {
+    "qid": 104,
+    "nl": "Show the number of movies from Japan",
+    "sql": "SELECT count(*) FROM title_akas WHERE title_akas.region = 'JP'"
+  },
+  {
+    "qid": 105,
+    "nl": "Show the number of movies from Italy",
+    "sql": "SELECT count(*) FROM title_akas WHERE title_akas.region = 'IT'"
+  },
+  {
+    "qid": 106,
+    "nl": "Show the number of movies from Germany",
+    "sql": "SELECT count(*) FROM title_akas WHERE title_akas.region = 'GR'"
+  },
+  {
+    "qid": 107,
+    "nl": "Show the number of movies from Netherlands",
+    "sql": "SELECT count(*) FROM title_akas WHERE title_akas.region = 'NL'"
+  },
+  {
+    "qid": 108,
+    "nl": "Show all movies from France",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.region = 'FR"
+  },
+  {
+    "qid": 109,
+    "nl": "Show all movies from Japan",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.region = 'JP'"
+  },
+  {
+    "qid": 110,
+    "nl": "Show all movies from Italy",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.region = 'IT'"
+  },
+  {
+    "qid": 111,
+    "nl": "Show all movies from Germany",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.region = 'GR'"
+  },
+  {
+    "qid": 112,
+    "nl": "Show all movies from Netherlands",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.region = 'NL'"
+  },
+  {
+    "qid": 113,
+    "nl": "How many movies for each the release year?",
+    "sql": "SELECT title_basics.startYear, count(*) FROM title_basics GROUP BY title_basics.startYear"
+  },
+  {
+    "qid": 114,
+    "nl": "How many movies for each genre?",
+    "sql": "SELECT title_basics.genre, count(*) FROM title_basics GROUP BY title_basics.genre"
+  },
+  {
+    "qid": 115,
+    "nl": "How many movies for each type?",
+    "sql": "SELECT title_basics.type, count(*) FROM title_basics GROUP BY title_basics.type"
+  },
+  {
+    "qid": 116,
+    "nl": "How many people participated in for each movie?",
+    "sql": "SELECT titple_akas.title, count(titple_principals.nconst) FROM title_akas, titple_principals WHERE title_akas.titleId = title_principals.tconst GROUP BY title_principals.tconst"
+  },
+  {
+    "qid": 117,
+    "nl": "Show the maximum average rating of movies for each region",
+    "sql": "SELECT title_akas.region, max(title_ratings.averageRating) FROM title_akas, title_ratings WHERE title_akas.titleId = title_ratings.tconst GROUP BY title_akas.region"
+  },
+  {
+    "qid": 118,
+    "nl": "Show top 10 highest average rating movies",
+    "sql": "SELECT title_akas.title FROM title_akas, title_ratings WHERE title_akas.titleId = title_ratings.tconst ORDER BY title_ratings.averageRating DESC LIMIT 10"
+  },
+  {
+    "qid": 119,
+    "nl": "Show the latest movie from France",
+    "sql": "SELECT title_basics.originaltitle FROM title_basics, title_akas WHERE title_basics.tconst = title_akas.titleId AND title_akas.region = 'FR' ORDER BY title_basics.startYear ASC LIMIT 1"
+  },
+  {
+    "qid": 120,
+    "nl": "Show top 5 latest movie from Netherlands",
+    "sql": "SELECT title_basics.originaltitle FROM title_basics, title_akas WHERE title_basics.tconst = title_akas.titleId AND title_akas.region = 'NL' ORDER BY title_basics.startYear ASC LIMIT 5"
+  },
+  {
+    "qid": 121,
+    "nl": "Show top 10 latest movie from Japan",
+    "sql": "SELECT title_basics.originaltitle FROM title_basics, title_akas WHERE title_basics.tconst = title_akas.titleId AND title_akas.region = 'JP' ORDER BY title_basics.startYear ASC LIMIT 10"
+  },
+  {
+    "qid": 122,
+    "nl": "Show top 100 latest movie from Italy",
+    "sql": "SELECT title_basics.originaltitle FROM title_basics, title_akas WHERE title_basics.tconst = title_akas.titleId AND title_akas.region = 'IT' ORDER BY title_basics.startYear ASC LIMIT 100"
+  },
+  {
+    "qid": 123,
+    "nl": "Show all names of the characters played for each movie",
+    "sql": "SELECT titple_akas.title, title_principals.characters FROM title_akas, titple_principals WHERE title_akas.titleId = title_principals.tconst GROUP BY title_principals.tconst"
+  },
+  {
+    "qid": 124,
+    "nl": "Show the latest movie from Germany",
+    "sql": "SELECT title_basics.originaltitle FROM title_basics, title_akas WHERE title_basics.tconst = title_akas.titleId AND title_akas.region = 'GR' ORDER BY title_basics.startYear ASC LIMIT 1"
+  },
+  {
+    "qid": 125,
+    "nl": "Show top 10 lowest average rating movies",
+    "sql": "SELECT title_akas.title FROM title_akas, title_ratings WHERE title_akas.titleId = title_ratings.tconst ORDER BY title_ratings.averageRating ASC LIMIT 10"
+  },
+  {
+    "qid": 126,
+    "nl": "Show the maximum number of votes of movies for each region",
+    "sql": "SELECT title_akas.region, max(title_ratings.averageRating) FROM title_akas, title_ratings WHERE title_akas.titleId = title_ratings.tconst"
+  },
+  {
+    "qid": 127,
+    "nl": "Show all movie titles from France whose ratings are higher than the average ratings of movies from Japan.",
+    "sql": "SELECT title_akas.title\nFROM title_akas JOIN title_ratings ON title_akas.titleid = title_ratings.tconst WHERE title_akas.region = 'FR' AND title_ratings.averagerating >\n( \nSELECT avg(title_ratings.averagerating)\nFROM title_ratings, title_akas, title_basics\nWHERE title_ratings.tconst = title_basics.tconst AND title_ratings.tconst = title_akas.titleId AND title_akas.region = 'JP'\n)"
+  },
+  {
+    "qid": 128,
+    "nl": "Show all movie titles from France whose ratings are higher than the average ratings of movies from Germany.",
+    "sql": "SELECT title_akas.title\nFROM title_akas JOIN title_ratings ON title_akas.titleid = title_ratings.tconst WHERE title_akas.region = 'FR' AND title_ratings.averagerating >\n( \nSELECT avg(title_ratings.averagerating)\nFROM title_ratings, title_akas, title_basics\nWHERE title_ratings.tconst = title_basics.tconst AND title_ratings.tconst = title_akas.titleId AND title_akas.region = 'GR'\n)"
+  },
+  {
+    "qid": 129,
+    "nl": "Show all movie titles from France whose ratings are higher than the average ratings of movies from Netherlands.",
+    "sql": "SELECT title_akas.title\nFROM title_akas JOIN title_ratings ON title_akas.titleid = title_ratings.tconst WHERE title_akas.region = 'FR' AND title_ratings.averagerating >\n( \nSELECT avg(title_ratings.averagerating)\nFROM title_ratings, title_akas, title_basics\nWHERE title_ratings.tconst = title_basics.tconst AND title_ratings.tconst = title_akas.titleId AND title_akas.region = 'NL'\n)"
+  },
+  {
+    "qid": 130,
+    "nl": "Show all movie titles from France whose ratings are higher than the average ratings of movies from Italy.",
+    "sql": "SELECT title_akas.title\nFROM title_akas JOIN title_ratings ON title_akas.titleid = title_ratings.tconst WHERE title_akas.region = 'FR' AND title_ratings.averagerating >\n( \nSELECT avg(title_ratings.averagerating)\nFROM title_ratings, title_akas, title_basics\nWHERE title_ratings.tconst = title_basics.tconst AND title_ratings.tconst = title_akas.titleId AND title_akas.region = 'IT'\n)"
+  },
+  {
+    "qid": 131,
+    "nl": "Show all movie titles from Japan whose ratings are higher than the average ratings of movies from France.",
+    "sql": "SELECT title_akas.title\nFROM title_akas JOIN title_ratings ON title_akas.titleid = title_ratings.tconst WHERE title_akas.region = 'JP' AND title_ratings.averagerating >\n( \nSELECT avg(title_ratings.averagerating)\nFROM title_ratings, title_akas, title_basics\nWHERE title_ratings.tconst = title_basics.tconst AND title_ratings.tconst = title_akas.titleId AND title_akas.region = 'FR'\n)"
+  },
+  {
+    "qid": 132,
+    "nl": "Show all movie titles whose first word is \"The\"",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.title LIKE 'The%'"
+  },
+  {
+    "qid": 133,
+    "nl": "Show all movie titles whose last word is \"Man\"",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.title LIKE '%Man'"
+  },
+  {
+    "qid": 134,
+    "nl": "Show all movie titles which contain \"Time\"",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.title LIKE '%Time%'"
+  },
+  {
+    "qid": 135,
+    "nl": "Show all movie titles which contain 'War'",
+    "sql": "SELECT title_akas.title FROM title_akas WHERE title_akas.title LIKE '%War%'"
+  },
+  {
+    "qid": 136,
+    "nl": "Show all primarynames whose last name is “Davis”",
+    "sql": "SELECT name_basics.primaryname FROM name_basics WHERE name_basics.primaryname LIKE '% Davis'"
+  },
+  {
+    "qid": 137,
+    "nl": "Show all movie titles written in Japanese or Russian.",
+    "sql": "SELECT title_akas.title\nFROM title_akas\nWHERE title_akas.language = 'jp' ||\n(\n SELECT title_akas.title\n FROM title_akas\n WHERE title_akas.language = 'ru'\n)"
+  },
+  {
+    "qid": 138,
+    "nl": "Show all movie titles written in Japanese or English.",
+    "sql": "SELECT title_akas.title\nFROM title_akas\nWHERE title_akas.language = 'jp' ||\n(\n SELECT title_akas.title\n FROM title_akas\n WHERE title_akas.language = 'en'\n)"
+  },
+  {
+    "qid": 139,
+    "nl": "Show all movie titles written in Russian or English.",
+    "sql": "SELECT title_akas.title\nFROM title_akas\nWHERE title_akas.language = 'ru' ||\n(\n SELECT title_akas.title\n FROM title_akas\n WHERE title_akas.language = 'en'\n)"
+  },
+  {
+    "qid": 140,
+    "nl": "Show all movie titles written in Russian or Catalan",
+    "sql": "SELECT title_akas.title\nFROM title_akas\nWHERE title_akas.language = 'ru' ||\n(\n SELECT title_akas.title\n FROM title_akas\n WHERE title_akas.language = 'ca'\n)"
+  },
+  {
+    "qid": 141,
+    "nl": "Show all movie titles written in Japanese or Catalan",
+    "sql": "SELECT title_akas.title\nFROM title_akas\nWHERE title_akas.language = 'jp' ||\n(\n SELECT title_akas.title\n FROM title_akas\n WHERE title_akas.language = 'ca'\n)"
+  },
+  {
+    "qid": 142,
+    "nl": "Find the directors of the movie, where the number of directors of the movie and the number of characters in the movie are same.",
+    "sql": "SELECT directors FROM title.crew WHERE COUNT(directors) = (SELECT COUNT (characters) FROM title.principals GROUP BY tconst HAVING COUNT (characters) >= 2)"
+  },
+  {
+    "qid": 143,
+    "nl": "Find the category of the movie with maximum ordering number.",
+    "sql": "SELECT category FROM title.principals WHERE ordering = (SELECT MAX (ordering) FROM title.akas GROUB BY titleId)"
+  },
+  {
+    "qid": 144,
+    "nl": "Find the title and title ID of the movies whose ordering numbers are same or bigger than the average ordering number.",
+    "sql": "SELECT title, titleId FROM title.akas WHERE ordering >= (SELECT AVG (ordering) FROM title.principals GROUB BY tconst)"
+  },
+  {
+    "qid": 145,
+    "nl": "Find the title and title ID of movie with minimum ordering number.",
+    "sql": "SELECT genre FROM title.basics WHERE tconst = (SELECT titleId FROM title.akas HAVING ordering = MIN (ordering))"
+  },
+  {
+    "qid": 146,
+    "nl": "Find the primary name of the actors who have played more than 3 characters.",
+    "sql": "SELECT primaryName FROM name.basics WHERE nconst = (SELECT nconst FROM title.principals HAVING COUNT (characters) >= 3 GROUB BY nconst)"
+  },
+  {
+    "qid": 147,
+    "nl": "Find the primary name of the actors of the movies which were released after 1950.",
+    "sql": "SELECT primaryName FROM name.basics WHERE nconst = (SELECT nconst FROM title.principals WHERE tconst = (SELECT tconst FROM title.basics WHERE startYear > 1950)"
+  },
+  {
+    "qid": 148,
+    "nl": "Find the region of the movie and language of the title of the movie whose genre is SF.",
+    "sql": "SELECT region, language FROM title.akas WHERE titleId = (SELECT tconst FROM title.basics WHERE genres = ‘SF’)"
+  },
+  {
+    "qid": 149,
+    "nl": "Find the title of the movies with the actor who was born after 1960, and whether that title is original.",
+    "sql": "SELECT title, isOriginalTitle FROM title.akas WHERE titleId = (SELECT tconst FROM title.principals WHERE nconst = (SELECT nconst FROM name.basics WHERE birthYear > 1960))"
+  },
+  {
+    "qid": 150,
+    "nl": "Find the most recent dead actor who has played in the comedy genre.",
+    "sql": "SELECT MAX (deathYear) FROM name.basics WHERE nconst = (SELECT nconst FROM title.principals WHERE tconst = (SELECT tconst FROM title.basics WHERE genres = ‘Comedy’))"
+  },
+  {
+    "qid": 151,
+    "nl": "Find all jobs in the movies, released before 1990, which the actor who has died before 2000 was in.",
+    "sql": "SELECT job FROM title.principals WHERE nconst = (SELECT nconst FROM name.basics WHERE deathYear < 2000) AND tconst = (SELECT tconst FROM title.basics WHERE startYear < 1990)"
+  },
+  {
+    "qid": 152,
+    "nl": "Find the maximum number of the directors of the movie which was finished before 1980.",
+    "sql": "SELECT MAX(COUNT(directors)) FROM title.crew WHERE tconst IN (SELECT tconst FROM title.basics WHERE title.basics.tconst = title.crew.tconst AND endYear < 1980)"
+  },
+  {
+    "qid": 153,
+    "nl": "Find the primary names of the actors who have played in SF genre.",
+    "sql": "SELECT primaryName FROM name.basics WHERE nconst IN (SELECT nconst FROM title.principals WHERE title.principals.nconst = name.basics.nconst AND tconst = (SELECT tconst FROM title.basics WHERE title.basics.tconst = title.principals.tconst AND genres = ‘SF’))"
+  },
+  {
+    "qid": 154,
+    "nl": "Find the genres of the movies with the ordering numbers smaller than 2000.",
+    "sql": "SELECT genres From title.basics WHERE tconst IN (SELECT titleId FROM title.akas WHERE title.basics.tconst = title.akas.titleId AND ordering < 2000)"
+  },
+  {
+    "qid": 155,
+    "nl": "Find the ordering numbers of the movies whose runtimes are longer than 200 minutes.",
+    "sql": "SELECT ordering FROM title.principals WHERE ordering IN (SELECT ordering FROM title.akas WHERE title.principals.ordering = title.akas.ordering AND titleId = (SELECT tconst FROM title.basics WHERE runtimeMinutes > 200) )"
+  },
+  {
+    "qid": 156,
+    "nl": "Find the jobs in the movies where the actor whose primary name is Tom played.",
+    "sql": "SELECT job FROM title.principals WHERE nconst IN (SELECT nconst FROM name.basics WHERE title.principals.nconst = name.principals.nconst AND primaryName = ‘Tom’)"
+  },
+  {
+    "qid": 157,
+    "nl": "Find the categories of the movies whose release year and end year are same.",
+    "sql": "SELECT category FROM title.principals WHERE tconst = (SELECT tconst FROM title.basics WHERE tconst = title.principals.tconst HAVING startYear = EndYear )"
+  },
+  {
+    "qid": 158,
+    "nl": "Find the IDs of the actors in the movie with the maximum ordering number among the movies whose title are original.",
+    "sql": "SELECT nconst FROM title.principals WHERE ordering = (SELECT MAX (ordering) FROM title.akas WHERE titleId = title.principals.tconst AND isOriginalTitle = 1)"
+  },
+  {
+    "qid": 159,
+    "nl": "Find the genres of the movie with the maximum ordering number.",
+    "sql": "SELECT genres FROM title.basics WHERE tconst = (SELECT titleId FROM title.akas WHERE titleId = title.basics.tconst HAVING ordering = MAX (ordering))"
+  },
+  {
+    "qid": 160,
+    "nl": "Find the types of the titles of the movies whose primary titles are same with the titles of the movie with original title.",
+    "sql": "SELECT titleType FROM title.basics WHERE primaryTitle = (SELECT title FROM title.akas WHERE titleId = title.basics.tconst AND isOriginalTitle = 1)"
+  },
+  {
+    "qid": 161,
+    "nl": "Find the primary names and birth years of the actors who have played in the movies whose ordering numbers are bigger than 3000.",
+    "sql": "SELECT primaryName, birthYear FROM name.basics WHERE nconst IN (SELECT nconst FROM title.principals WHERE tconst = (SELECT titleId FROM title.akas WHERE titleId = title.principals.tconst HAVING ordering > 3000)"
+  },
+  {
+    "qid": 162,
+    "nl": "Find the directors and writers of the movie which has the maximum average user ratings.",
+    "sql": "SELECT directors, writers FROM title.crew WHERE tconst = (SELECT tconst FROM title.ratings HAVING (averageRating = MAX (averageRating)))"
+  },
+  {
+    "qid": 163,
+    "nl": "Find the ordering numbers of the movie which have the minimum runtime among the movies which is not only for adult.",
+    "sql": "SELECT ordering FROM title.principals WHERE tconst = (SELECT tconst FROM title.basics WHERE isAdult = 0 HAVING (runtimeMinutes = MIN (runtimeMinutes)))"
+  },
+  {
+    "qid": 164,
+    "nl": "Find the types of the titles of the movies whose categories are 5 or more.",
+    "sql": "SELECT titleType FROM title.basics WHERE tconst = (SELECT tconst FROM title.principals WHERE COUNT (distinct category) >= 5)"
+  },
+  {
+    "qid": 165,
+    "nl": "Find the writers of the movie with minimum release year.",
+    "sql": "SELECT writers FROM title.crew WHERE tconst = (SELECT tconst FROM title.basics HAVING (startYear = MIN (startYear)) )"
+  },
+  {
+    "qid": 166,
+    "nl": "Find the titles and languages of the movies which have the largest gap between the release years and end years.",
+    "sql": "SELECT title, language FROM title.akas WHERE titleId = (SELECT tconst FROM title.basics HAVING (endYear - startYear) = MAX (endYear – startYear) )"
+  },
+  {
+    "qid": 167,
+    "nl": "Find the ordering number of the movie which has received the maximum number of votes.",
+    "sql": "SELECT ordering FROM title.principals WHERE tconst = (SELECT tconst FROM title.ratings HAVING numVotes = MAX (numVotes))"
+  },
+  {
+    "qid": 168,
+    "nl": "Find the titles of the movies with 10 or more characters.",
+    "sql": "SELECT title FROM title.akas WHERE titleId = (SELECT tconst FROM title.principals WHERE count (characters) >= 10 )"
+  },
+  {
+    "qid": 169,
+    "nl": "Find the titles of the movies with the maximum season numbers.",
+    "sql": "SELECT title FROM title.akas WHERE titleId = (SELECT tconst FROM title.episode HAVING seasonNumber = MAX (seasonNumber) )"
+  },
+  {
+    "qid": 170,
+    "nl": "Find the number of votes for the movie whose ordering number is minimum.",
+    "sql": "SELECT numVotes FROM title.ratings WHERE tconst = (SELECT tconst FROM title.principals HAVING ordering = MIN(ordering) )"
+  },
+  {
+    "qid": 171,
+    "nl": "Find the titles of the movies whose director is Steven.",
+    "sql": "SELECT title FROM title.akas WHERE titleId = (SELECT tconst FROM title.crew WHERE directors = ‘Steven’)"
+  },
+  {
+    "qid": 172,
+    "nl": "Find the number of votes for the movie whose title is Dune.",
+    "sql": "SELECT numVotes FROM title.ratings WHERE tconst = (SELECT titleId FROM title.akas WHERE title = ‘Dune’)"
+  },
+  {
+    "qid": 173,
+    "nl": "Find the season numbers of the movies which have the same number of directors and writers.",
+    "sql": "SELECT seasonNumber FROM title.episode WHERE tconst = (SELECT tconst FROM title.crew WHERE directors = writers)"
+  },
+  {
+    "qid": 174,
+    "nl": "Find the languages and regions of the movies whose episode numbers are same or bigger than 25.",
+    "sql": "SELECT language, region FROM title.akas WHERE titleId = (SELECT tconst FROM title.episode WHERE episodeNumber >= 25)"
+  },
+  {
+    "qid": 175,
+    "nl": "Find the release years of the movies whose average user ratings are same or bigger than 80.",
+    "sql": "SELECT startYear FROM title.basics WHERE tconst = (SELECT tconst FROM title.ratings WHERE averageRating >=80)"
+  },
+  {
+    "qid": 176,
+    "nl": "Find the jobs in the movies whose genre is SF.",
+    "sql": "SELECT job FROM title.principals WHERE tconst = (SELECT tconst FROM title.basics WHERE genres = ‘SF’)"
+  },
+  {
+    "qid": 177,
+    "nl": "Find the genres of the movies which a student role is in.",
+    "sql": "SELECT genres FROM title.basics WHERE tconst = (SELECT tconst FROM title.principals WHERE job = ‘student’)"
+  },
+  {
+    "qid": 178,
+    "nl": "Find the titles and attributes of the movies whose gaps between release years and end years are same or bigger than 30.",
+    "sql": "SELECT title, attributes FROM title.akas WHERE titleId = (SELECT tconst FROM title.basics WHERE (endYear-startYear) >= 30)"
+  },
+  {
+    "qid": 179,
+    "nl": "Find the runtime minutes of the movies whose region is France.",
+    "sql": "SELECT runtimeMiniutes FROM title.basics WHERE tconst = (SELECT titleId FROM title.akas WHERE region = ‘France’)"
+  },
+  {
+    "qid": 180,
+    "nl": "Find the jobs in the movies whose primary title are same with its original title.",
+    "sql": "SELECT job FROM title.principals WHERE tconst = (SELECT tconst FROM title.basics WHERE primaryTitle = originTitle)"
+  },
+  {
+    "qid": 181,
+    "nl": "Find the titles and languages of the movies whose directors are same with writers.",
+    "sql": "SELECT title, language FROM title.akas WHERE titleId IN (SELECT tconst FROM title.crew WHERE tconst = title.akas.titleId AND directors = writers)"
+  },
+  {
+    "qid": 182,
+    "nl": "Find the numbers of votes for movies whose region is Korea.",
+    "sql": "SELECT numVotes FROM title.ratings WHERE tconst IN (SELECT titleId FROM title.akas WHERE titleId = title.ratings.tconst AND region = ‘Korea’)"
+  },
+  {
+    "qid": 183,
+    "nl": "Find the directors of the movies whose runtimes are same or bigger than 180 minutes.",
+    "sql": "SELECT directors FROM title.crew WHERE tconst IN (SELECT tconst FROM title.basics WHERE title.basics.tconst = title.crew.tcosnt AND runningMunutes >= 180)"
+  },
+  {
+    "qid": 184,
+    "nl": "Find the genres of the movies whose average user ratings are same or bigger than 80.",
+    "sql": "SELECT genres FROM basics WHERE tconst IN (SELECT tconst FROM title.ratings WHERE title.ratings.tconst = title.basics.tconst AND averageRating >= 80)"
+  },
+  {
+    "qid": 185,
+    "nl": "Find the characters of the movies whose end years are 1990 or less.",
+    "sql": "SELECT characters FROM title.principals WHERE tconst IN (SELECT tconst FROM basics WHERE title.basics.tconst = title.principals.tconst AND endYear <= 1990)"
+  },
+  {
+    "qid": 186,
+    "nl": "Find the season numbers and episode numbers of movies whose languages are English.",
+    "sql": "SELECT seasonNumber, episodeNumber FROM title.episode WHERE tconst IN (SELECT titleId FROM title.akas WHERE title.akas.titleId = title.episode.tconst AND language = ‘English’)"
+  },
+  {
+    "qid": 187,
+    "nl": "Find the original titles and whether they are only for adult, of the movies which a student is played in.",
+    "sql": "SELECT originalTitle, isAdult FROM title.basics WHERE tconst IN (SELECT tconst FROM title.principals WHERE title.principals.tconst = title.basics.tconst AND job = ‘student’)"
+  },
+  {
+    "qid": 188,
+    "nl": "Find the episode numbers of the movies whose genre is animation.",
+    "sql": "SELECT title.episodeNumber FROM title.episode WHERE tconst IN (SELECT tconst FROM title.basics WHERE title.basics.tconst = title.episode.tconsts AND genres = ‘Animation’)"
+  },
+  {
+    "qid": 189,
+    "nl": "Find the numbers of movies whose ordering numbers are 10000 or less.",
+    "sql": "SELECT COUNT (titleId) FROM title.akas WHERE titleId IN (SELECT tconst FROM title.principals WHERE title.principals.tconst = title.akas.titleId AND ordering < 10000)"
+  },
+  {
+    "qid": 190,
+    "nl": "Find the categories and jobs from the movies whose writer is Mark, without duplicates.",
+    "sql": "SELECT distinct category, job FROM title.principals WHERE tconst IN (SELECT tconst FROM title.crew WHERE title.crew.tconst = title.principals.tconst AND writers = ‘Mark’)"
+  },
+  {
+    "qid": 191,
+    "nl": "Find the titles of the movies where the numbers of categories and characters are same.",
+    "sql": "SELECT title FROM title.akas WHERE titleId IN (SELECT tconst FROM title.principals WHERE title.principals.tconst = title.akas.titleId AND COUNT(category) = COUNT(characters) )"
+  },
+  {
+    "qid": 192,
+    "nl": "Find the genres of the movie which have the maximum number of votes.",
+    "sql": "SELECT genres FROM title.basics WHERE tconst IN (SELECT tconst FROM title.ratings WHERE title.ratings.tconst = title.basics.tconst HAVING numVotes = MAX (numVotes))"
+  },
+  {
+    "qid": 193,
+    "nl": "Find the writers of the movie which have the maximum runtime.",
+    "sql": "SELECT writers FROM title.crew WHERE tconst IN (SELECT tconst FROM basics WHERE basics.tconst = title.crew.tconst HAVING runningMinutes = max (runningMinutes))"
+  },
+  {
+    "qid": 194,
+    "nl": "Find the regions and languages of the movie which has the minimum average user rating.",
+    "sql": "SELECT region, language FROM title.akas WHERE titleId IN (SELECT tconst FROM title.ratings WHERE title.ratings.tconst = title.akas.titleId HAVING averageRating = MIN (averageRating) )"
+  },
+  {
+    "qid": 195,
+    "nl": "Find the original titles of the movies which 10 or more jobs are played in.",
+    "sql": "SELECT originalTitle From title.basics WHERE tconst IN (SELECT tconst FROM title.principals WHERE COUNT (job) >= 10)"
+  },
+  {
+    "qid": 196,
+    "nl": "Find the directors of the movies which have 5 or more genres.",
+    "sql": "SELECT directors FROM title.crew WHERE tconst IN (SELECT tconst FROM title.basics WHERE title.basics.tconst = title.crew.tconst AND COUNT (genres) >= 5)"
+  },
+  {
+    "qid": 197,
+    "nl": "Find the release year of the movie which have the minimum ordering number.",
+    "sql": "SELECT startYear FROM title.basics WHERE tconst IN (SELECT tconst FROM title.principals WHERE title.principals.tconst = title.basics.tconst HAVING ordering = MIN (ordering))"
+  },
+  {
+    "qid": 198,
+    "nl": "Find the runtime of the movie which has the minimum characters.",
+    "sql": "SELECT runningMinutes FROM title.basics WHERE tconst IN (SELECT tconst FROM title.principals WHERE title.principals.tcosnt = title.basics.tconst HAVING characters = MIN (characters))"
+  },
+  {
+    "qid": 199,
+    "nl": "Find the ordering number of the movie which have the maximum ordering number among the movies released in 1980 or before.",
+    "sql": "SELECT ordering FROM title.akas WHERE titleId IN (SELECT tconst FROM title.basics WHERE title.basics.tconst = title.akas.titleId AND startYear <= 1980 HAVING endYear = MAX (endYear))"
+  },
+  {
+    "qid": 200,
+    "nl": "Find the jobs of the movie which has the minimum released year among the movies whose genres are SF.",
+    "sql": "SELECT job FROM title.principals WHERE tconst IN (SELECT tconst FROM title.basics WHERE title.basics.tconst = title.principals.tconst AND genres = ‘SF’ HAVING startYear = MIN (startYear))"
+  },
+  {
+    "qid": 201,
+    "nl": "Find the actors’ primary name who are cast in the movie, ‘Officer 444’.",
+    "sql": "select primaryName from name.basics n, title.akas a, title.principals p where a.title = 'Officer 444' and a.titleId = p.tconst and n.nconst = p.nconst;"
+  },
+  {
+    "qid": 202,
+    "nl": "Find all the movies released in years that are multiple of 4, and whose genre is ‘Film-Noir’. List the directors, title and released year of each movie.",
+    "sql": "select c.directors, a.title, b.startYear from title.akas a, title.basics b, title.crew c where b.genre = 'Film-Noir' and b.startYear%4 = 0 and c.tconst = b.tconst and a.tconst = b.tconst;"
+  },
+  {
+    "qid": 203,
+    "nl": "Find the primary name of actors who were cast in the movie released before 1900, and also cast in the movie released after 2000 without overlapping.",
+    "sql": "select distinct primaryName from name.basics n, title.principals p1, title.basics b1, title.principals p2, title.basics b2 where n.nconst = p1.nconst and p1.tconst = b1.tconst and n.nconst = p2.nconst and p2.tconst = b2.tconst and b1.startYear < 1900 and b2.startYear > 2000;"
+  },
+  {
+    "qid": 204,
+    "nl": "Find the movie whose name is ‘Valley of the Shadow of Death’, which was released before 1900. List all information about the title, names, and principal cast/crew of that movie.",
+    "sql": "select * from title.basics b, name.basics n, title.principals p where b.startYear < 1900 and b.tconst = p.tconst and p.nconst = n.nconst and b.originalTitle = 'Valley of the Shadow of Death';"
+  },
+  {
+    "qid": 205,
+    "nl": "Find the directors who have directed more than 500 movies. List each director, and the number of his movies in descending order of the number of his movies.",
+    "sql": "select c.directors, count(b.originalTitle) from title.crew c, title.basics b where c.tconst = b.tconst group by c.directors having count(b.originalTitle) >= 500 order by COUNT(b.originalTitle) DESC;"
+  },
+  {
+    "qid": 206,
+    "nl": "Find the actors who played more than 4 characters in the movie which was released in 2010. List the primary name of the actor, original title of the movie, and total number of the roles in that movie.",
+    "sql": "select n.primaryName, b.originalTitle, count(p.characters) from title.basics b, title.principals p, name.basics n where b.startYear = '2010' and b.tconst = p.tconst and n.nconst = p.nconst group by b.originalTitle, n.primaryName having count(p.characters) >= 5;"
+  },
+  {
+    "qid": 207,
+    "nl": "Find the actors who played more than 4 characters in the movie which was released in 2010. List the primary name of the actor, original title of the movie, and total number of the roles in the order of the primaryName of the actor.",
+    "sql": "select a_outer.primaryName, m_outer.originalTitle, c_outer.characters from name.basics a_outer, title.basics m_outer, title.principals c_outer, (select a.primaryName, m.originalTitle, count(c.characters)as total from title.basics m, title.principals c, name.basics a where m.startYear = '2010' and c.tconst = m.tconst and a.nconst = c.nconst group by m.originalTitle, a.primaryName having count(c.characters) >= 5) AS AQual where m_outer.tconst = c_outer.tconst and a_outer.nconst = c_outer.nconst and a_outer.primaryName = AQual.primaryName and m_outer.originalTitle=AQual.originalTitle and AQual.total >= 5 order by a_outer.primaryName;"
+  },
+  {
+    "qid": 208,
+    "nl": "List the year, and the number of movies released in that year where no actor born after 1980 was cast.",
+    "sql": "select m.startYear, count(distinct m.tconst) from title.basics m where not exists (select m.tconst from namebasics a, title.principals c where m.tconst=c.tconst and c.nconst=a.nconst and a.birthYear > 1980) group by m.startYear;"
+  },
+  {
+    "qid": 209,
+    "nl": "List the released year, the percent of movies with actors born after 1970 only, and the total number of the movies of that year.",
+    "sql": "select YM.startYear,cast(YM.totalyoungmovies as float)/cast(ALL_M.totalmovies as float) as PercentYoung, ALL_M.totalmovies from (select m.startYear, count(distinct t.const) as totalyoungmovies from title.basics m where not exists (select m.tconst from name.basics a, title.principals c where m.tconst=c.tconst and c.nconst=a.nconst and a.birthYear < 1970) group by m.startYear) as YM, (select y.startYear, COUNT(*) as totalmovies from name.basics x, title.basics y, title.principals z where y.tconst = z.tconst and z.nconst = x.nconst group by y.startYear) as ALL_M where YM.startYear = ALL_M.startYear;"
+  },
+  {
+    "qid": 210,
+    "nl": "Find the movie with the largest size of casting. List the title of the movie and total numbers of casting of the movie.",
+    "sql": "select * from (select m.originalTitle, COUNT(DISTINCT c.nconst) AS size from title.basics m, title.principals c where m.tconst = c.tconst group by m.originalTitle) AS TOTAL order by TOTAL.size DESC LIMIT 1;"
+  },
+  {
+    "qid": 211,
+    "nl": "Find the decade with the most movies. List the first year and last year of that decade and the total sum of the movies in the decade.",
+    "sql": "select m.StartYear as firstyear, m.StartYear + 9 as lastyear, sum(distinct moviesperyear.TotalPerYear) as totalmovies from title.basics m, (select m1.statYear, count(m1.tconst) as TotalPerYear from title.basics m1 group by m1.startYear) as moviesperyear where moviesperyear.year>=m.startYear and moviesperyear.year < m.startYear+9 group by m.startYear order by sum(distinct moviesperyear.TotalPerYear) desc LIMIT 1;"
+  }
+]
